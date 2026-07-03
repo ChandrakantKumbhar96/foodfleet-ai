@@ -1,0 +1,196 @@
+FOODFLEET AI - UBUNTU DOCKER RUN COMMANDS
+=========================================
+
+Run these commands in Ubuntu terminal.
+
+
+1) COPY PROJECT FROM WINDOWS DRIVE TO UBUNTU HOME
+-------------------------------------------------
+
+Check mounted Windows drives:
+
+ls /media/$USER
+
+Create Ubuntu project folder:
+
+mkdir -p ~/FoodFleet
+
+Copy the project from Windows to Ubuntu:
+
+cp -r /media/$USER/<WINDOWS_DRIVE_NAME>/Users/ckumb/Documents/FoodFleet/foodfleet-ai ~/FoodFleet/
+
+Go to project:
+
+cd ~/FoodFleet/foodfleet-ai
+
+NOTE:
+Replace <WINDOWS_DRIVE_NAME> with the actual drive/folder name shown by:
+
+ls /media/$USER
+
+
+2) INSTALL DOCKER ON UBUNTU
+---------------------------
+
+sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor | sudo tee /etc/apt/keyrings/docker.gpg > /dev/null
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+Allow Docker without sudo:
+
+sudo usermod -aG docker $USER
+newgrp docker
+
+Check Docker:
+
+docker --version
+docker compose version
+
+
+3) CREATE ENV FILE
+------------------
+
+cd ~/FoodFleet/foodfleet-ai
+cp .env.example .env
+
+Optional edit:
+
+nano .env
+
+
+4) BUILD AND START APP
+----------------------
+
+cd ~/FoodFleet/foodfleet-ai
+docker compose up --build
+
+Open these URLs in browser:
+
+Frontend: http://localhost:5173
+Backend:  http://localhost:5000/api/health
+Swagger:  http://localhost:5000/api/docs
+AI API:   http://localhost:8000/health
+
+
+5) SEED DATABASE
+----------------
+
+Open a second terminal and run:
+
+cd ~/FoodFleet/foodfleet-ai
+docker compose exec backend npm run seed
+
+
+6) LOGIN CREDENTIALS
+--------------------
+
+Password for all users:
+
+Password@123
+
+Customer:
+
+aarav.joshi.customer@foodfleet.test
+
+Restaurant Owner:
+
+owner1@foodfleet.test
+
+Delivery Partner:
+
+sameer.shinde.rider@foodfleet.test
+
+Admin:
+
+admin@foodfleet.test
+
+
+7) STOP APP
+-----------
+
+docker compose down
+
+
+8) STOP APP AND DELETE DATABASE DATA
+------------------------------------
+
+docker compose down -v
+
+
+9) REBUILD AFTER CODE CHANGES
+-----------------------------
+
+docker compose up --build
+
+
+10) VIEW LOGS
+-------------
+
+docker compose logs backend
+docker compose logs frontend
+docker compose logs ai-service
+docker compose logs mongodb
+
+Live logs:
+
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f ai-service
+docker compose logs -f mongodb
+
+
+11) TROUBLESHOOT LOGIN
+----------------------
+
+Check backend:
+
+curl http://localhost:5000/api/health
+
+Check AI service:
+
+curl http://localhost:8000/health
+
+Seed database again:
+
+docker compose exec backend npm run seed
+
+Restart containers:
+
+docker compose down
+docker compose up --build
+
+
+12) STRIPE TEST PAYMENT
+-----------------------
+
+By default, Stripe runs in mock mode.
+
+To use real Stripe test checkout:
+
+nano .env
+
+Set:
+
+STRIPE_SECRET_KEY=sk_test_your_key_here
+STRIPE_SUCCESS_URL=http://localhost:5173/orders/tracking?payment=success
+STRIPE_CANCEL_URL=http://localhost:5173/cart?payment=cancelled
+CLIENT_URL=http://localhost:5173
+
+Restart:
+
+docker compose down
+docker compose up --build
+
+Stripe test card:
+
+4242 4242 4242 4242
+Any future expiry
+Any CVC
+

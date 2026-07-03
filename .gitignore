@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+
+# Python local installs and caches
+.venv/
+.python-packages/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated ML model binaries
+ai-service/models/*.pkl
+
+# Logs
+*.log
+npm-debug.log*

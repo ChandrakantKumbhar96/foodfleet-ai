@@ -1,0 +1,11 @@
+order_id,restaurant_id,dish,day_of_week,time_slot,festival_flag,price,recent_demand,demand
+1,rest_1,Misal Pav,Saturday,dinner,false,130,35,41
+2,rest_1,Vada Pav,Sunday,evening,false,55,58,66
+3,rest_2,Butter Chicken,Monday,dinner,false,340,26,30
+4,rest_3,Masala Dosa,Tuesday,morning,false,140,40,44
+5,rest_4,Hakka Noodles,Wednesday,dinner,false,180,29,34
+6,rest_5,Chicken Biryani,Thursday,dinner,false,290,48,55
+7,rest_6,Veg Manchurian,Friday,evening,false,185,30,37
+8,rest_7,Sprout Salad,Saturday,lunch,false,140,20,22
+9,rest_8,Fish Thali,Sunday,lunch,true,390,31,39
+10,rest_9,Paneer Tikka,Monday,dinner,true,260,42,57

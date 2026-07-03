@@ -1,0 +1,17 @@
+{
+  "name": "foodfleet-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FoodFleet AI monorepo: intelligent multi-vendor food delivery and restaurant management system.",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test",
+    "seed": "npm --prefix backend run seed"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

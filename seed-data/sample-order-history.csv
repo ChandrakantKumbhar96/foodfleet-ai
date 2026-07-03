@@ -1,0 +1,11 @@
+order_id,restaurant_id,dish,cuisine,category,is_veg,spice_level,price,quantity,date,day_of_week,time_slot,festival_flag,demand
+1,rest_1,Misal Pav,Maharashtrian,Snacks,true,spicy,130,38,2026-06-20,Saturday,dinner,false,38
+2,rest_1,Vada Pav,Maharashtrian,Snacks,true,medium,55,64,2026-06-21,Sunday,evening,false,64
+3,rest_2,Butter Chicken,North Indian,Main Course,false,medium,340,28,2026-06-22,Monday,dinner,false,28
+4,rest_3,Masala Dosa,South Indian,Breakfast,true,medium,140,44,2026-06-23,Tuesday,morning,false,44
+5,rest_4,Hakka Noodles,Chinese,Main Course,true,medium,180,31,2026-06-24,Wednesday,dinner,false,31
+6,rest_5,Chicken Biryani,Biryani,Main Course,false,medium,290,52,2026-06-25,Thursday,dinner,false,52
+7,rest_6,Veg Manchurian,Chinese,Starter,true,spicy,185,33,2026-06-26,Friday,evening,false,33
+8,rest_7,Sprout Salad,Healthy,Salads,true,mild,140,22,2026-06-27,Saturday,lunch,false,22
+9,rest_8,Fish Thali,Seafood,Main Course,false,medium,390,35,2026-06-28,Sunday,lunch,true,35
+10,rest_9,Paneer Tikka,North Indian,Starter,true,medium,260,48,2026-06-29,Monday,dinner,true,48
